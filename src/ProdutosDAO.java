@@ -55,4 +55,20 @@ public class ProdutosDAO {
             throw new IllegalStateException("Não foi possível consultar os produtos no banco de dados.", erro);
         }
     }
+
+    public boolean venderProduto(int id) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("Informe um ID inteiro maior que zero.");
+        }
+        String sql = "UPDATE produtos SET status = ? WHERE id = ? AND (status IS NULL OR status <> ?)";
+        try (Connection conn = new conectaDAO().connectDB();
+             PreparedStatement prep = conn.prepareStatement(sql)) {
+            prep.setString(1, "Vendido");
+            prep.setInt(2, id);
+            prep.setString(3, "Vendido");
+            return prep.executeUpdate() == 1;
+        } catch (SQLException erro) {
+            throw new IllegalStateException("Não foi possível registrar a venda no banco de dados.", erro);
+        }
+    }
 }
