@@ -18,6 +18,10 @@ public class listagemVIEW extends javax.swing.JFrame {
      */
     public listagemVIEW() {
         initComponents();
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        listaProdutos.setDefaultEditor(Object.class, null);
+        listaProdutos.setAutoCreateRowSorter(true);
+        setLocationRelativeTo(null);
         listarProdutos();
     }
 
@@ -218,7 +222,10 @@ public class listagemVIEW extends javax.swing.JFrame {
                     listagem.get(i).getStatus()
                 });
             }
-        } catch (Exception e) {
+        } catch (IllegalStateException erro) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Não foi possível carregar os produtos. Verifique a conexão com o MySQL.",
+                    "Erro na consulta", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     
     }

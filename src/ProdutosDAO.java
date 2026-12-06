@@ -7,8 +7,6 @@ import java.util.ArrayList;
 
 public class ProdutosDAO {
 
-    private final ArrayList<ProdutosDTO> listagem = new ArrayList<>();
-
     public void cadastrarProduto(ProdutosDTO produto) {
         if (produto == null || produto.getNome() == null || produto.getNome().isBlank()) {
             throw new IllegalArgumentException("Informe o nome do produto.");
@@ -39,6 +37,22 @@ public class ProdutosDAO {
     }
 
     public ArrayList<ProdutosDTO> listarProdutos() {
-        return listagem;
+        ArrayList<ProdutosDTO> listagem = new ArrayList<>();
+        String sql = "SELECT id, nome, valor, status FROM produtos ORDER BY id";
+        try (Connection conn = new conectaDAO().connectDB();
+             PreparedStatement prep = conn.prepareStatement(sql);
+             ResultSet result = prep.executeQuery()) {
+            while (result.next()) {
+                ProdutosDTO produto = new ProdutosDTO();
+                produto.setId(result.getInt("id"));
+                produto.setNome(result.getString("nome"));
+                produto.setValor(result.getInt("valor"));
+                produto.setStatus(result.getString("status"));
+                listagem.add(produto);
+            }
+            return listagem;
+        } catch (SQLException erro) {
+            throw new IllegalStateException("Não foi possível consultar os produtos no banco de dados.", erro);
+        }
     }
 }
