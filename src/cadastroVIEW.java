@@ -14,6 +14,8 @@ public class cadastroVIEW extends javax.swing.JFrame {
      */
     public cadastroVIEW() {
         initComponents();
+        cadastroValor.setToolTipText("Valor inteiro em reais, por exemplo: 1500.");
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -143,7 +145,7 @@ public class cadastroVIEW extends javax.swing.JFrame {
         try {
             ProdutosDTO produto = new ProdutosDTO();
             produto.setNome(cadastroNome.getText());
-            produto.setValor(Integer.parseInt(cadastroValor.getText()));
+            produto.setValor(Integer.parseInt(cadastroValor.getText().trim()));
             produto.setStatus("A Venda");
             new ProdutosDAO().cadastrarProduto(produto);
             javax.swing.JOptionPane.showMessageDialog(this,
@@ -152,6 +154,13 @@ public class cadastroVIEW extends javax.swing.JFrame {
             cadastroNome.setText("");
             cadastroValor.setText("");
             cadastroNome.requestFocusInWindow();
+        } catch (NumberFormatException erro) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Informe um valor inteiro maior que zero, sem centavos e dentro do limite de 2147483647.",
+                    "Dados inválidos", javax.swing.JOptionPane.WARNING_MESSAGE);
+        } catch (IllegalArgumentException erro) {
+            javax.swing.JOptionPane.showMessageDialog(this, erro.getMessage(),
+                    "Dados inválidos", javax.swing.JOptionPane.WARNING_MESSAGE);
         } catch (IllegalStateException erro) {
             javax.swing.JOptionPane.showMessageDialog(this,
                     "Não foi possível cadastrar o produto. Verifique a conexão do MySQL e o arquivo db.properties.",
