@@ -71,4 +71,26 @@ public class ProdutosDAO {
             throw new IllegalStateException("Não foi possível registrar a venda no banco de dados.", erro);
         }
     }
+
+    public ArrayList<ProdutosDTO> listarProdutosVendidos() {
+        ArrayList<ProdutosDTO> vendidos = new ArrayList<>();
+        String sql = "SELECT id, nome, valor, status FROM produtos WHERE status = ? ORDER BY id";
+        try (Connection conn = new conectaDAO().connectDB();
+             PreparedStatement prep = conn.prepareStatement(sql)) {
+            prep.setString(1, "Vendido");
+            try (ResultSet result = prep.executeQuery()) {
+                while (result.next()) {
+                    ProdutosDTO produto = new ProdutosDTO();
+                    produto.setId(result.getInt("id"));
+                    produto.setNome(result.getString("nome"));
+                    produto.setValor(result.getInt("valor"));
+                    produto.setStatus(result.getString("status"));
+                    vendidos.add(produto);
+                }
+            }
+            return vendidos;
+        } catch (SQLException erro) {
+            throw new IllegalStateException("Não foi possível consultar os produtos vendidos.", erro);
+        }
+    }
 }
