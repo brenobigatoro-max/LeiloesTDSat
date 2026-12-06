@@ -1,0 +1,15 @@
+# Arquivos gerados pelo NetBeans e pelo Java
+/build/
+/dist/
+/nbproject/private/
+*.class
+
+# Configurações locais
+/.vscode/
+/.idea/
+/db.properties
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+desktop.ini
