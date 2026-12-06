@@ -140,17 +140,34 @@ public class listagemVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVenderActionPerformed
-        String id = id_produto_venda.getText();
-        
-        ProdutosDAO produtosdao = new ProdutosDAO();
-        
-        //produtosdao.venderProduto(Integer.parseInt(id));
-        listarProdutos();
+        try {
+            int id = Integer.parseInt(id_produto_venda.getText().trim());
+            if (new ProdutosDAO().venderProduto(id)) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Produto vendido com sucesso!",
+                        "Venda", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                id_produto_venda.setText("");
+                listarProdutos();
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Produto não encontrado ou já vendido. Confira o ID informado.",
+                        "Venda não realizada", javax.swing.JOptionPane.WARNING_MESSAGE);
+            }
+        } catch (NumberFormatException erro) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Informe um ID inteiro maior que zero.",
+                    "ID inválido", javax.swing.JOptionPane.WARNING_MESSAGE);
+        } catch (IllegalArgumentException erro) {
+            javax.swing.JOptionPane.showMessageDialog(this, erro.getMessage(),
+                    "ID inválido", javax.swing.JOptionPane.WARNING_MESSAGE);
+        } catch (IllegalStateException erro) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Não foi possível registrar a venda. Verifique a conexão com o MySQL.",
+                    "Erro na venda", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_btnVenderActionPerformed
 
     private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVendasActionPerformed
-        //vendasVIEW vendas = new vendasVIEW(); 
-        //vendas.setVisible(true);
+        vendasVIEW vendas = new vendasVIEW();
+        vendas.setVisible(true);
     }//GEN-LAST:event_btnVendasActionPerformed
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed

@@ -1,4 +1,4 @@
--- LeiloesTDSat - Atividade 2 - Breno Bigatoro
+-- LeiloesTDSat - Atividade 3 - Breno Bigatoro
 -- Estrutura e dados existentes em uc11.produtos.
 -- O script preserva os registros que ja existem com o mesmo ID.
 CREATE DATABASE IF NOT EXISTS uc11 CHARACTER SET utf8mb4;
