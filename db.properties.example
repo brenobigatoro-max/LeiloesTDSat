@@ -1,5 +1,5 @@
 # Copie este arquivo para db.properties e configure sua conexao local.
 # db.properties e ignorado pelo Git e nao deve ser publicado.
-url=jdbc:mysql://localhost:3306/uc11
+url=jdbc:mysql://localhost:3306/uc11?serverTimezone=America/Sao_Paulo
 user=root
 password=
